@@ -344,7 +344,7 @@ const hero=$('.hero'),arch=$('#arch'),wl=$('#wl'),wr=$('#wr'),foot=$('#foot'),ov
 const hz=$('.hz'),track=$('#track'),hp=$('#hp');const wide=matchMedia('(min-width:900px)');
 const par=$$('[data-speed]');const big=$('#big');
 let hzLen=0;
-const size=()=>{hzLen=Math.max(0,track.scrollWidth-innerWidth);hz.style.height=(hzLen+innerHeight)+'px'};
+const size=()=>{const last=track.lastElementChild,gut=Math.max(innerWidth*.05,24);hzLen=Math.max(0,Math.ceil(last.offsetLeft+last.offsetWidth+gut-innerWidth));hz.style.height=(hzLen+innerHeight)+'px'};
 const frame=()=>{
   const vh=innerHeight,vw=innerWidth,mob=vw<1100;
   /* hero arch opens */
