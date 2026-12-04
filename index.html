@@ -86,8 +86,8 @@ html.js .pre{display:grid}
 .over p{margin:0;font-size:17px;opacity:.9}
 html:not(.js) .over{display:none}
 @media(max-width:1100px){
- .wm{top:16%;justify-content:center;gap:.05em;font-size:clamp(72px,24vw,130px)}
- .hero-tag{top:calc(16% + clamp(52px,7vw,74px));left:0;right:0;text-align:center}
+ .wm{top:96px;transform:none;justify-content:center;gap:.05em;font-size:clamp(64px,21vw,120px)}
+ .hero-tag{top:calc(108px + clamp(64px,21vw,120px));left:0;right:0;text-align:center}
  .arch{--w:min(74vw,40svh);--h:50svh;bottom:215px}
  .hero-foot>div:first-child{max-width:34em}
  .hero-foot{flex-direction:column;align-items:stretch;gap:8px}.hero-foot p{margin-bottom:10px;font-size:15px}.rate{display:none}
@@ -119,12 +119,12 @@ html.js .says .w{opacity:.16}html.js .says .w.on{opacity:1}
 
 <style>
 .hz{position:relative;background:var(--sand)}
-.hz-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.hz-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;padding-top:96px;padding-bottom:36px}
 .track{display:flex;gap:clamp(20px,3vw,48px);padding:0 max(5vw,16px);will-change:transform}
 .intro{flex:none;width:min(380px,80vw);align-self:center}
 .intro .lede{margin-bottom:26px}
-.card{flex:none;width:clamp(270px,27vw,380px);display:flex;flex-direction:column}
-.card figure{margin:0 0 22px;aspect-ratio:3/4;border-radius:50% 50% 0 0/37.5% 37.5% 0 0;overflow:hidden;background:var(--stone)}
+.card{--cw:clamp(270px,27vw,380px);flex:none;width:var(--cw);display:flex;flex-direction:column}
+.card figure{margin:0 0 20px;height:min(calc(var(--cw) * 4 / 3),calc(100svh - 380px));min-height:200px;border-radius:calc(var(--cw) / 2) calc(var(--cw) / 2) 0 0;overflow:hidden;background:var(--stone)}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
 .card:hover img{transform:scale(1.06)}
 .card h3{font:400 30px/1.1 var(--serif);margin:0 0 8px;display:flex;justify-content:space-between;gap:12px}
@@ -135,12 +135,15 @@ html.js .says .w{opacity:.16}html.js .says .w.on{opacity:1}
 .hz-bar{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:28px;height:1px;background:rgba(43,36,32,.15)}
 .hz-bar i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(var(--hp,0))}
 @media(max-width:899px){
- .hz{height:auto!important;padding:72px 0}
- .hz-pin{position:static;height:auto;display:block}
- .track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-bottom:12px;scrollbar-width:none}
- .track>*{scroll-snap-align:start}
- .intro{width:82vw}.card{width:74vw}
- .hz-bar{display:none}
+ .hz-pin{padding-top:92px;padding-bottom:44px}
+ .track{gap:18px}
+ .intro{width:78vw}.intro h2{font-size:34px}.intro .lede{font-size:16px;margin-bottom:20px}
+ .card{--cw:72vw}
+ .card figure{height:min(calc(72vw * 4 / 3),calc(100svh - 400px));margin-bottom:16px}
+ .card h3{font-size:25px}
+ .card p{font-size:15px;margin-bottom:10px}
+ .tags li{font-size:12.5px;padding:5px 10px}
+ .hz-bar{bottom:22px}
 }
 </style>
 <section class="hz" id="rituals" aria-label="Rituals">
@@ -209,7 +212,7 @@ html.js .says .w{opacity:.16}html.js .says .w.on{opacity:1}
 .tt-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
 .row{display:flex;gap:14px;width:max-content;animation:slide 60s linear infinite}
 .row.r2{animation-direction:reverse;animation-duration:70s;margin-top:14px}
-.tt:hover .row{animation-play-state:paused}
+.rows:hover .row{animation-play-state:paused}
 .row a{flex:none;width:clamp(120px,13vw,168px);aspect-ratio:165/186;border-radius:10px;overflow:hidden;position:relative;display:block}
 .row img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.02);transition:transform .6s}
 .row a:hover img{transform:scale(1.07)}
@@ -219,8 +222,10 @@ html.js .says .w{opacity:.16}html.js .says .w.on{opacity:1}
 </style>
 <section class="band tt" id="journal" aria-label="Raha on TikTok" style="padding-left:0;padding-right:0">
   <div class="wrap tt-head" style="padding:0 max(5vw,16px)"><div class="rv"><h2>Fresh from the chair</h2><p class="lede">Braids, curls, colour and nails, as our guests leave. Follow along at @raha_spa.</p></div><a class="btn ghost rv" href="https://www.tiktok.com/@raha_spa">Watch on TikTok</a></div>
+  <div class="rows">
   <div class="row" id="r1"></div>
   <div class="row r2" id="r2"></div>
+  </div>
   <small>Stills from Raha's TikTok, shown small in this concept; the full site would use the original videos.</small>
 </section>
 
@@ -339,12 +344,12 @@ const hero=$('.hero'),arch=$('#arch'),wl=$('#wl'),wr=$('#wr'),foot=$('#foot'),ov
 const hz=$('.hz'),track=$('#track'),hp=$('#hp');const wide=matchMedia('(min-width:900px)');
 const par=$$('[data-speed]');const big=$('#big');
 let hzLen=0;
-const size=()=>{if(wide.matches){hzLen=Math.max(0,track.scrollWidth-innerWidth);hz.style.height=(hzLen+innerHeight)+'px'}else{hz.style.height='';hzLen=0}};
+const size=()=>{hzLen=Math.max(0,track.scrollWidth-innerWidth);hz.style.height=(hzLen+innerHeight)+'px'};
 const frame=()=>{
   const vh=innerHeight,vw=innerWidth,mob=vw<1100;
   /* hero arch opens */
   const r=hero.getBoundingClientRect();const p=reduce?0:clamp(-r.top/(r.height-vh));const e=ease(clamp(p/.8));
-  const tagB=vh*.16+Math.min(74,Math.max(52,vw*.07))+30,h0=mob?Math.min(vh*(vh>vw?.5:.44),vh-215-tagB):vh*.72,w0=mob?Math.min(vw*.74,h0*.8):Math.min(vw*.34,480);
+  const tagB=108+Math.min(120,Math.max(64,vw*.21))+13+28,h0=mob?Math.min(vh*(vh>vw?.5:.44),vh-215-tagB):vh*.72,w0=mob?Math.min(vw*.74,h0*.8):Math.min(vw*.34,480);
   const w=w0+(vw-w0)*e,h=h0+(vh-h0)*e;
   arch.style.setProperty('--w',w+'px');arch.style.setProperty('--h',h+'px');arch.style.setProperty('--r',(w0/2)*(1-e)+'px');
   arch.style.setProperty('--s',1.18-.18*e);arch.style.setProperty('--shade',e);
